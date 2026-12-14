@@ -23,17 +23,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
 
       - name: Install dependencies
-        run: npm install
+        run: bun install --frozen-lockfile
         working-directory: StudySprint_Final
 
       - name: Build application
-        run: npm run build -- --base=/StudySprint/
+        run: bun run build -- --base=/StudySprint/
         working-directory: StudySprint_Final
 
       - name: Upload website
